@@ -94,75 +94,18 @@ if (stage && plane) {
     });
 }
 
-// Transparent 3D Geometric Shapes + Random-Color Ambient Orbs + Drifting Programming Glyphs
+// Subtle transparent looping background: 0/1, special code chars & delicate mini programming badges
 const cosmosCanvas = document.getElementById('cosmos-canvas');
 const ctx = cosmosCanvas ? cosmosCanvas.getContext('2d') : null;
 
 let width = window.innerWidth;
 let height = window.innerHeight;
-const codeGlyphs = [];
-const shapes3D = [];
-const colorOrbs = [];
-const GLYPH_COUNT = 26;
-const SHAPE_COUNT = 14;
-const ORB_COUNT = 7;
-const GLYPH_SET = ['0', '1', '{ }', '</>', '=>', '( )', ';', '&&', '[ ]', '//', '++', '#'];
-const BG_PALETTE = [
-    { hex: '#38bdf8', rgb: '56, 189, 248' },
-    { hex: '#a855f7', rgb: '168, 85, 247' },
-    { hex: '#10b981', rgb: '16, 185, 129' },
-    { hex: '#f59e0b', rgb: '245, 158, 11' },
-    { hex: '#ec4899', rgb: '236, 72, 153' },
-    { hex: '#6366f1', rgb: '99, 102, 241' },
-    { hex: '#22d3ee', rgb: '34, 211, 238' }
-];
-
-const POLYHEDRA = {
-    cube: {
-        verts: [
-            [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
-            [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
-        ],
-        faces: [
-            [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4],
-            [2, 3, 7, 6], [0, 3, 7, 4], [1, 2, 6, 5]
-        ],
-        edges: [
-            [0, 1], [1, 2], [2, 3], [3, 0],
-            [4, 5], [5, 6], [6, 7], [7, 4],
-            [0, 4], [1, 5], [2, 6], [3, 7]
-        ]
-    },
-    octahedron: {
-        verts: [
-            [0, -1.25, 0], [1, 0, 0], [0, 0, 1],
-            [-1, 0, 0], [0, 0, -1], [0, 1.25, 0]
-        ],
-        faces: [
-            [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
-            [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
-        ],
-        edges: [
-            [0, 1], [0, 2], [0, 3], [0, 4],
-            [5, 1], [5, 2], [5, 3], [5, 4],
-            [1, 2], [2, 3], [3, 4], [4, 1]
-        ]
-    },
-    pyramid: {
-        verts: [
-            [0, -1.2, 0], [-1, 0.9, -1], [1, 0.9, -1],
-            [1, 0.9, 1], [-1, 0.9, 1]
-        ],
-        faces: [
-            [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1], [1, 2, 3, 4]
-        ],
-        edges: [
-            [0, 1], [0, 2], [0, 3], [0, 4],
-            [1, 2], [2, 3], [3, 4], [4, 1]
-        ]
-    }
-};
-const SHAPE_TYPES = ['cube', 'octahedron', 'pyramid'];
+const floatItems = [];
+const ITEM_COUNT = 28;
+// Pure light, transparent tones (zero dark/heavy colors or glowing blobs)
+const LIGHT_COLORS = ['#f0f9ff', '#e0f2fe', '#bae6fd', '#cbd5e1', '#99f6e4'];
+const CHAR_TOKENS = ['0', '1', '0', '1', '{ }', '</>', '=>', '( )', '[ ]', ';', '&&', '++', '//', '#'];
+const MINI_LOGOS = ['HTML', 'CSS', 'JS', 'JAVA', 'PY', 'SQL', 'PHP'];
 
 function resizeCosmos() {
     if (!cosmosCanvas) return;
@@ -176,93 +119,32 @@ function resizeCosmos() {
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function initGlyphs() {
-    codeGlyphs.length = 0;
-    shapes3D.length = 0;
-    colorOrbs.length = 0;
-
-    for (let i = 0; i < ORB_COUNT; i++) {
-        const swatch = BG_PALETTE[Math.floor(Math.random() * BG_PALETTE.length)];
-        colorOrbs.push({
+function initFloatItems() {
+    floatItems.length = 0;
+    for (let i = 0; i < ITEM_COUNT; i++) {
+        const isLogo = i < MINI_LOGOS.length;
+        floatItems.push({
+            kind: isLogo ? 'logo' : 'char',
+            text: isLogo ? MINI_LOGOS[i] : CHAR_TOKENS[i % CHAR_TOKENS.length],
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.16,
-            vy: (Math.random() - 0.5) * 0.16,
-            radius: Math.min(width, height) * (0.22 + Math.random() * 0.2),
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: isLogo ? (-0.12 - Math.random() * 0.1) : (-0.16 - Math.random() * 0.18),
+            size: isLogo ? 9.5 : (11 + Math.floor(Math.random() * 5)),
             phase: Math.random() * Math.PI * 2,
-            speed: 0.25 + Math.random() * 0.35,
-            rgb: swatch.rgb
+            speed: 0.35 + Math.random() * 0.35,
+            baseAlpha: isLogo ? 0.13 : 0.09,
+            color: LIGHT_COLORS[i % LIGHT_COLORS.length]
         });
     }
-
-    for (let i = 0; i < SHAPE_COUNT; i++) {
-        const swatch = BG_PALETTE[Math.floor(Math.random() * BG_PALETTE.length)];
-        shapes3D.push({
-            type: SHAPE_TYPES[i % SHAPE_TYPES.length],
-            x: Math.random() * width,
-            y: Math.random() * height,
-            z: 0.6 + Math.random() * 1.4,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: -0.08 - Math.random() * 0.18,
-            size: 18 + Math.random() * 26,
-            rx: Math.random() * Math.PI * 2,
-            ry: Math.random() * Math.PI * 2,
-            rz: Math.random() * Math.PI * 2,
-            vrx: (Math.random() - 0.5) * 0.009,
-            vry: (Math.random() - 0.5) * 0.011,
-            vrz: (Math.random() - 0.5) * 0.007,
-            rgb: swatch.rgb
-        });
-    }
-
-    for (let i = 0; i < GLYPH_COUNT; i++) {
-        const swatch = BG_PALETTE[Math.floor(Math.random() * BG_PALETTE.length)];
-        codeGlyphs.push({
-            text: GLYPH_SET[i % GLYPH_SET.length],
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vy: -0.14 - Math.random() * 0.22,
-            vx: (Math.random() - 0.5) * 0.08,
-            size: 11 + Math.floor(Math.random() * 6),
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.45 + Math.random() * 0.55,
-            color: swatch.hex
-        });
-    }
-}
-
-function projectVertex(v, shape, parallaxX, parallaxY) {
-    let [x, y, z] = v;
-    const cosX = Math.cos(shape.rx);
-    const sinX = Math.sin(shape.rx);
-    const cosY = Math.cos(shape.ry);
-    const sinY = Math.sin(shape.ry);
-    const cosZ = Math.cos(shape.rz);
-    const sinZ = Math.sin(shape.rz);
-
-    // Rotate X
-    let y1 = y * cosX - z * sinX;
-    let z1 = y * sinX + z * cosX;
-    // Rotate Y
-    let x2 = x * cosY + z1 * sinY;
-    let z2 = -x * sinY + z1 * cosY;
-    // Rotate Z
-    let x3 = x2 * cosZ - y1 * sinZ;
-    let y3 = x2 * sinZ + y1 * cosZ;
-
-    const perspective = 3.6 / (3.6 + z2 * 0.65);
-    const scale = shape.size * perspective / shape.z;
-    return [
-        shape.x + parallaxX / shape.z + x3 * scale,
-        shape.y + parallaxY / shape.z + y3 * scale
-    ];
 }
 
 resizeCosmos();
-initGlyphs();
+initFloatItems();
+
 window.addEventListener('resize', () => {
     resizeCosmos();
-    initGlyphs();
+    initFloatItems();
     if (plane && window.innerWidth <= 1024) {
         targetTiltX = 0;
         targetTiltY = 0;
@@ -383,107 +265,72 @@ function drawGyroRings() {
     });
 }
 
-// Live Dynamic Curved Connection Arcs Following All 4 Islands Through Every Rotation
+// Live Interactive Island Orbits, Gyroscope Rings & Soft Transparent Background Code Loop
+function drawBackgroundStream(t) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i < floatItems.length; i++) {
+        const item = floatItems[i];
+        item.x += item.vx;
+        item.y += item.vy;
+        if (item.y < -30) { item.y = height + 30; item.x = Math.random() * width; }
+        if (item.x < -40) item.x = width + 40;
+        if (item.x > width + 40) item.x = -40;
+
+        const alpha = item.baseAlpha + 0.06 * (0.5 + 0.5 * Math.sin(t * item.speed + item.phase));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = `600 ${item.size}px "JetBrains Mono", monospace`;
+
+        if (item.kind === 'logo') {
+            // Ultra-transparent outlined pill frame — zero dark fill, zero heavy highlight
+            const padX = 8;
+            const bw = ctx.measureText(item.text).width + padX * 2;
+            const bh = 20;
+            const bx = item.x - bw * 0.5;
+            const by = item.y - bh * 0.5;
+            const r = 6;
+            ctx.beginPath();
+            ctx.moveTo(bx + r, by);
+            ctx.lineTo(bx + bw - r, by);
+            ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+            ctx.lineTo(bx + bw, by + bh - r);
+            ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+            ctx.lineTo(bx + r, by + bh);
+            ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+            ctx.lineTo(bx, by + r);
+            ctx.quadraticCurveTo(bx, by, bx + r, by);
+            ctx.closePath();
+            ctx.strokeStyle = item.color;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+        }
+
+        ctx.fillStyle = item.color;
+        ctx.fillText(item.text, item.x, item.y + 0.5);
+        ctx.restore();
+    }
+}
+
 function loop(now) {
     requestAnimationFrame(loop);
-    const t = now * 0.001;
 
     updateSkillOrbit();
     updateConnectOrbit();
     drawGyroRings();
+    drawBackgroundStream(now * 0.001);
 
     if (plane && window.innerWidth > 1024) {
-        currentTiltX += (targetTiltX - currentTiltX) * 0.05;
-        currentTiltY += (targetTiltY - currentTiltY) * 0.05;
-        plane.style.transform = `rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
-    }
-
-    if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-
-    // 1. Soft random-colored drifting background orbs
-    for (let i = 0; i < colorOrbs.length; i++) {
-        const orb = colorOrbs[i];
-        orb.x += orb.vx;
-        orb.y += orb.vy;
-        if (orb.x < -orb.radius) orb.x = width + orb.radius;
-        if (orb.x > width + orb.radius) orb.x = -orb.radius;
-        if (orb.y < -orb.radius) orb.y = height + orb.radius;
-        if (orb.y > height + orb.radius) orb.y = -orb.radius;
-
-        const pulse = 0.055 + 0.045 * (0.5 + 0.5 * Math.sin(t * orb.speed + orb.phase));
-        const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
-        grad.addColorStop(0, `rgba(${orb.rgb}, ${pulse.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${orb.rgb}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(orb.x - orb.radius, orb.y - orb.radius, orb.radius * 2, orb.radius * 2);
-    }
-
-    // 2. Transparent rotating 3D polyhedra (cubes, octahedrons, pyramids)
-    const parallaxX = currentTiltY * 5;
-    const parallaxY = -currentTiltX * 5;
-
-    for (let i = 0; i < shapes3D.length; i++) {
-        const s = shapes3D[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.rx += s.vrx;
-        s.ry += s.vry;
-        s.rz += s.vrz;
-
-        const margin = 60;
-        if (s.y < -margin) { s.y = height + margin; s.x = Math.random() * width; }
-        if (s.x < -margin) s.x = width + margin;
-        if (s.x > width + margin) s.x = -margin;
-
-        const geom = POLYHEDRA[s.type];
-        const pts = geom.verts.map(v => projectVertex(v, s, parallaxX, parallaxY));
-        const depthFade = 1 / s.z;
-
-        ctx.save();
-        ctx.fillStyle = `rgba(${s.rgb}, ${(0.048 * depthFade).toFixed(3)})`;
-        for (let f = 0; f < geom.faces.length; f++) {
-            const face = geom.faces[f];
-            ctx.beginPath();
-            ctx.moveTo(pts[face[0]][0], pts[face[0]][1]);
-            for (let k = 1; k < face.length; k++) {
-                ctx.lineTo(pts[face[k]][0], pts[face[k]][1]);
-            }
-            ctx.closePath();
-            ctx.fill();
+        const dx = targetTiltX - currentTiltX;
+        const dy = targetTiltY - currentTiltY;
+        if (Math.abs(dx) > 0.005 || Math.abs(dy) > 0.005) {
+            currentTiltX += dx * 0.05;
+            currentTiltY += dy * 0.05;
+            plane.style.transform = `rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
         }
-
-        ctx.strokeStyle = `rgba(${s.rgb}, ${(0.24 * depthFade).toFixed(3)})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let e = 0; e < geom.edges.length; e++) {
-            const [a, b] = geom.edges[e];
-            ctx.moveTo(pts[a][0], pts[a][1]);
-            ctx.lineTo(pts[b][0], pts[b][1]);
-        }
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    // 3. Drifting programming glyphs
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    for (let i = 0; i < codeGlyphs.length; i++) {
-        const g = codeGlyphs[i];
-        g.x += g.vx;
-        g.y += g.vy;
-        if (g.y < -24) { g.y = height + 24; g.x = Math.random() * width; }
-        if (g.x < -30) g.x = width + 30;
-        if (g.x > width + 30) g.x = -30;
-
-        const alpha = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(t * g.speed + g.phase));
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = g.color;
-        ctx.font = `600 ${g.size}px "JetBrains Mono", monospace`;
-        ctx.fillText(g.text, g.x, g.y);
-        ctx.restore();
     }
 }
 

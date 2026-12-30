@@ -51,27 +51,20 @@ body {
 ul { list-style: none; }
 a { text-decoration: none; color: inherit; }
 
-/* Animated deep cosmic nebula background loop */
+/* Calm stationary deep-navy cosmic backdrop (no drifting color clouds) */
 .cosmic-bg {
     position: fixed;
-    inset: -14%;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 34% 58% at 8% 42%, rgba(14, 165, 233, 0.28), transparent 72%),
-        radial-gradient(ellipse 36% 42% at 54% 16%, rgba(139, 92, 246, 0.22), transparent 70%),
-        radial-gradient(ellipse 32% 40% at 24% 84%, rgba(16, 185, 129, 0.16), transparent 70%),
-        radial-gradient(ellipse 30% 56% at 94% 62%, rgba(245, 158, 11, 0.14), transparent 72%),
-        linear-gradient(155deg, #03060d 0%, #080f23 50%, #04060e 100%);
-    animation: nebulaDrift 20s ease-in-out infinite alternate;
+        radial-gradient(ellipse 36% 52% at 12% 38%, rgba(56, 189, 248, 0.14), transparent 72%),
+        radial-gradient(ellipse 34% 40% at 62% 20%, rgba(99, 102, 241, 0.1), transparent 70%),
+        radial-gradient(ellipse 30% 42% at 88% 70%, rgba(45, 212, 191, 0.09), transparent 72%),
+        linear-gradient(155deg, #040916 0%, #0a142a 52%, #050a18 100%);
 }
 
-@keyframes nebulaDrift {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(-2.2%, 1.6%, 0) scale(1.06); }
-}
-
-/* Live Ambient Starfield & Particle Loop Canvas */
+/* Subtle transparent looping background canvas (0/1, code symbols & mini logos) */
 .cosmos-canvas {
     position: fixed;
     inset: 0;
@@ -198,7 +191,7 @@ a { text-decoration: none; color: inherit; }
 
 .archipelago-stage {
     position: absolute;
-    inset: 78px 464px 104px 24px;
+    inset: 78px 464px 104px 84px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -207,10 +200,9 @@ a { text-decoration: none; color: inherit; }
 
 .archipelago-plane {
     position: relative;
-    width: min(100%, 700px, calc((100vh - 220px) * 1.4285));
+    width: min(100%, 640px, calc((100vh - 220px) * 1.4285));
     aspect-ratio: 10 / 7;
     transform-style: preserve-3d;
-    will-change: transform;
 }
 
 .stage-orbit-ring { display: none; }
@@ -461,18 +453,29 @@ a { text-decoration: none; color: inherit; }
 .cn-mail { border-color: rgba(34, 211, 238, 0.72); box-shadow: 0 0 10px rgba(34, 211, 238, 0.28), inset 0 -2px 5px rgba(125, 211, 252, 0.34), 0 5px 14px rgba(0, 0, 0, 0.55); }
 .cn-phone { border-color: rgba(52, 211, 153, 0.72); box-shadow: 0 0 10px rgba(52, 211, 153, 0.28), inset 0 -2px 5px rgba(110, 231, 183, 0.34), 0 5px 14px rgba(0, 0, 0, 0.55); }
 
-/* Clicked island enlarges cleanly to 1.62x (+62%, just above half) so all 4 stay inside the viewport */
+/* Clicked island enlarges cleanly while shifting slightly inward so zero content clips off screen */
 .island-node:hover { z-index: 6; }
 .island-node.active {
     z-index: 10;
-    scale: 1.62;
+    scale: 1.48;
 }
 .island-0.active {
-    left: 30%;
-    top: 31%;
+    left: 34%;
+    top: 32%;
+    scale: 1.5;
+}
+.island-1.active {
+    left: 69%;
+    top: 35%;
 }
 .island-2.active {
-    scale: 1.5;
+    left: 34%;
+    top: 64%;
+    scale: 1.44;
+}
+.island-3.active {
+    left: 69%;
+    top: 72%;
 }
 
 /* ALL 4 islands stay equally bright & fully highlighted before AND after clicking */
@@ -514,6 +517,7 @@ a { text-decoration: none; color: inherit; }
 .island-node.active .island-caption {
     border: none;
     box-shadow: none;
+    transform: translateY(-50%) scale(0.72);
 }
 
 /* Emphasize Core Java & MySQL orbiting badges when Tech Stack is active */
@@ -542,6 +546,7 @@ a { text-decoration: none; color: inherit; }
     right: 92%;
     align-items: flex-end;
     text-align: right;
+    transform-origin: right center;
 }
 
 .caption-right {
@@ -549,6 +554,7 @@ a { text-decoration: none; color: inherit; }
     left: 92%;
     align-items: flex-start;
     text-align: left;
+    transform-origin: left center;
 }
 
 .cap-kicker { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.75px; line-height: 1.15; }
@@ -901,8 +907,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    ========================================= */
 @media (max-width: 1320px) {
     .dossier-panel { max-width: 380px; right: 36px; }
-    .archipelago-stage { right: 432px; bottom: 146px; }
-    .archipelago-plane { width: min(100%, 690px, calc((100vh - 232px) * 1.4285)); }
+    .archipelago-stage { left: 68px; right: 432px; bottom: 146px; }
+    .archipelago-plane { width: min(100%, 580px, calc((100vh - 232px) * 1.4285)); }
     .mini-navigator { width: 222px; left: 16px; bottom: 14px; padding: 8px 10px 7px; }
     .orbit-hint-pill { display: none; }
     .island-caption { padding: 3px 7px; }
