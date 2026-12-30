@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soumya Patil &mdash; Software Developer (Java, Python, Web Development) &amp; MCA Graduate (VTU, Belagavi). Interactive 3D Developer Archipelago Portfolio.">
+    <meta name="author" content="Soumya Patil">
+    <title>Soumya Patil // Archipelago OS &mdash; Interactive 3D Portfolio</title>
+
+    <!-- Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- External Responsive Stylesheet -->
+    <link rel="stylesheet" href="CSS/Style.css">
+</head>
+<body id="top">
+
+    <!-- ANIMATED COSMIC BACKGROUND LOOP -->
+    <div class="cosmic-bg" aria-hidden="true"></div>
+    <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <!-- FLOATING GLASSMORPHIC TOP HUD BAR -->
+    <header class="hud-header">
+        <div class="hud-bar">
+
+            <!-- Custom Geometric SVG Brand Emblem -->
+            <a href="#top" class="brand-identity" data-overview aria-label="Soumya Patil &mdash; Reset to Archipelago Overview">
+                <span class="brand-emblem-wrap" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                            <linearGradient id="spGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <filter id="spGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="2" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="url(#spGrad)" stroke-width="2.2" fill="#090e1c" filter="url(#spGlow)"/>
+                        <polygon points="20,6.5 32.5,13.5 32.5,26.5 20,33.5 7.5,26.5 7.5,13.5" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1" fill="none"/>
+                        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="Syne, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.5">SP</text>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <span class="brand-name">SOUMYA PATIL <span class="brand-divider">//</span> <span class="brand-os">ARCHIPELAGO OS</span></span>
+                    <span class="brand-status"><span class="live-dot" aria-hidden="true"></span> LIVE STATUS: INTERN @ TAP ACADEMY &bull; BENGALURU, IN</span>
+                </div>
+            </a>
+
+            <!-- Direct Recruiter Actions -->
+            <div class="hud-actions">
+                <a href="Assets/docs/SOUMYA_PATIL_Resume.pdf" download="SOUMYA_PATIL_Resume.pdf" class="btn-resume" title="Download Official Resume PDF">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>DOWNLOAD RESUME PDF</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/soumya-patil-92b820238" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Soumya Patil LinkedIn Profile" title="LinkedIn Profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                </a>
+
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=patilsoumya055@gmail.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Email Soumya Patil in Gmail" title="Email patilsoumya055@gmail.com in Gmail">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- RESPONSIVE 3D STAGE & DOSSIER WORKSPACE -->
+    <main class="viewport-stage">
+
+        <!-- INTERACTIVE 3D STUDIO-RENDERED ARCHIPELAGO -->
+        <section class="archipelago-stage" id="archipelago-stage" aria-label="Interactive 3D Floating Developer Island World">
+            <div class="archipelago-plane" id="archipelago-plane">
+
+                <!-- Low-Profile Obsidian-Steel & Frosted-Glass Truss Skybridges (Matched to Island Palette) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="bridge-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="blkSteel" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e293b"/>
+                            <stop offset="55%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#070b14"/>
+                        </linearGradient>
+                        <linearGradient id="blkDeck" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#0d1424"/>
+                            <stop offset="50%" stop-color="#162136"/>
+                            <stop offset="100%" stop-color="#0d1424"/>
+                        </linearGradient>
+                        <!-- Harmonious cool sci-fi blends: Cyan -> Indigo, Indigo -> Teal, Teal -> Steel-Sky -->
+                        <linearGradient id="bridgeAccent1" x1="386" y1="184" x2="614" y2="217" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+                            <stop offset="52%" stop-color="#64748b" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.58"/>
+                        </linearGradient>
+                        <linearGradient id="bridgeAccent2" x1="620" y1="294" x2="380" y2="416" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.56"/>
+                            <stop offset="52%" stop-color="#475569" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.54"/>
+                        </linearGradient>
+                        <linearGradient id="bridgeAccent3" x1="386" y1="492" x2="614" y2="525" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.54"/>
+                            <stop offset="52%" stop-color="#475569" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.58"/>
+                        </linearGradient>
+                        <linearGradient id="glassRail1" x1="386" y1="173" x2="617" y2="206" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+                            <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.09"/>
+                            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.16"/>
+                        </linearGradient>
+                        <linearGradient id="glassRail2" x1="613" y1="283" x2="380" y2="416" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+                            <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.09"/>
+                            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.15"/>
+                        </linearGradient>
+                        <linearGradient id="glassRail3" x1="386" y1="481" x2="617" y2="514" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.15"/>
+                            <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.09"/>
+                            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.16"/>
+                        </linearGradient>
+                        <linearGradient id="conduit1" x1="386" y1="202" x2="612" y2="235" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+                            <stop offset="50%" stop-color="#64748b" stop-opacity="0.24"/>
+                            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.42"/>
+                        </linearGradient>
+                        <linearGradient id="conduit2" x1="618" y1="314" x2="382" y2="435" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.42"/>
+                            <stop offset="50%" stop-color="#64748b" stop-opacity="0.24"/>
+                            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.4"/>
+                        </linearGradient>
+                        <linearGradient id="conduit3" x1="386" y1="510" x2="612" y2="543" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.4"/>
+                            <stop offset="50%" stop-color="#64748b" stop-opacity="0.24"/>
+                            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.42"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- BRIDGE 1: 01 (MCA) -> 02 (Tech Stack) — Obsidian Truss + Frosted Cyan/Indigo Glass Skybridge -->
+                    <g class="truss-bridge">
+                        <!-- Deep 3D air shadow -->
+                        <polygon points="384,186 616,219 612,240 380,207" fill="#02040a" fill-opacity="0.88"/>
+                        <!-- Thin parallel lower energy conduit rail (reference-inspired) -->
+                        <path d="M 386 202 Q 500 223 612 235" fill="none" stroke="url(#conduit1)" stroke-width="1.4" stroke-linecap="round"/>
+                        <!-- Matte obsidian-slate extruded side girder -->
+                        <polygon points="386,184 614,217 612,232 384,199" fill="url(#blkSteel)" stroke="#1e293b" stroke-width="0.9"/>
+                        <!-- Harmonious cyan-to-indigo Warren triangular truss side bracing -->
+                        <polyline points="388,197 412,186 436,204 460,193 484,211 508,200 532,218 556,207 580,225 604,214 612,229" fill="none" stroke="url(#bridgeAccent1)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Translucent frosted back parapet glass rail -->
+                        <polygon points="389,168 617,201 617,206 389,173" fill="url(#glassRail1)"/>
+                        <line x1="389" y1="168" x2="617" y2="201" stroke="url(#bridgeAccent1)" stroke-width="0.9"/>
+                        <!-- Top recessed dark-navy roadway deck -->
+                        <polygon points="389,173 617,206 614,217 386,184" fill="url(#blkDeck)" stroke="#334155" stroke-width="0.85"/>
+                        <!-- Subtle end abutment docking pads with soft threshold light strips -->
+                        <polygon points="389,173 404,175.2 401,186.2 386,184" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="396" y1="174" x2="393" y2="185" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+                        <polygon points="602,203.8 617,206 614,217 599,214.8" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="610" y1="205" x2="607" y2="216" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.4"/>
+                        <!-- Subtle deck cross-rib expansion joints -->
+                        <g stroke="#475569" stroke-opacity="0.45" stroke-width="0.85">
+                            <line x1="434.6" y1="179.6" x2="431.6" y2="190.6"/>
+                            <line x1="468.8" y1="184.55" x2="465.8" y2="195.55"/>
+                            <line x1="503" y1="189.5" x2="500" y2="200.5"/>
+                            <line x1="537.2" y1="194.45" x2="534.2" y2="205.45"/>
+                            <line x1="571.4" y1="199.4" x2="568.4" y2="210.4"/>
+                        </g>
+                        <!-- Frosted front parapet glass rail & subtle curb lighting -->
+                        <polygon points="386,179 614,212 614,217 386,184" fill="url(#glassRail1)"/>
+                        <line x1="389" y1="173" x2="617" y2="206" stroke="url(#bridgeAccent1)" stroke-width="1.15"/>
+                        <line x1="386" y1="179" x2="614" y2="212" stroke="url(#bridgeAccent1)" stroke-width="0.95"/>
+                        <line x1="386" y1="184" x2="614" y2="217" stroke="#334155" stroke-opacity="0.85" stroke-width="1.1"/>
+                        <!-- Low dark handrail posts along front glass rail -->
+                        <g stroke="#334155" stroke-width="1.1">
+                            <line x1="416" y1="183.3" x2="416" y2="188.3"/><line x1="464" y1="190.3" x2="464" y2="195.3"/>
+                            <line x1="512" y1="197.2" x2="512" y2="202.2"/><line x1="560" y1="204.2" x2="560" y2="209.2"/>
+                            <line x1="600" y1="210" x2="600" y2="215"/>
+                        </g>
+                        <!-- Faint dashed centerline & calm ice-cyan data pulse -->
+                        <line x1="387.5" y1="178.5" x2="615.5" y2="211.5" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="0.85" stroke-dasharray="6 10"/>
+                        <circle r="2.2" fill="#bae6fd" fill-opacity="0.7">
+                            <animateMotion dur="3.8s" repeatCount="indefinite" path="M 387.5 178.5 L 615.5 211.5"/>
+                        </circle>
+                    </g>
+
+                    <!-- BRIDGE 2: 02 (Tech Stack) -> 03 (Projects Arena) — Obsidian Truss + Frosted Indigo/Teal Glass Skybridge -->
+                    <g class="truss-bridge">
+                        <polygon points="622,296 382,418 374,404 614,282" fill="#02040a" fill-opacity="0.88"/>
+                        <path d="M 618 314 Q 500 378 382 435" fill="none" stroke="url(#conduit2)" stroke-width="1.4" stroke-linecap="round"/>
+                        <polygon points="620,294 380,416 380,432 620,310" fill="url(#blkSteel)" stroke="#1e293b" stroke-width="0.9"/>
+                        <!-- Harmonious indigo-to-teal Warren triangular truss side bracing -->
+                        <polyline points="616,309 592,306 568,334 544,331 520,358 496,355 472,382 448,379 424,407 400,404 384,428" fill="none" stroke="url(#bridgeAccent2)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Frosted back parapet glass rail -->
+                        <polygon points="613,278 373,400 373,405 613,283" fill="url(#glassRail2)"/>
+                        <line x1="613" y1="278" x2="373" y2="400" stroke="url(#bridgeAccent2)" stroke-width="0.9"/>
+                        <polygon points="613,283 373,405 380,416 620,294" fill="url(#blkDeck)" stroke="#334155" stroke-width="0.85"/>
+                        <!-- Subtle end abutment docking pads -->
+                        <polygon points="613,283 598.6,290.3 605.6,301.3 620,294" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="606" y1="286.6" x2="613" y2="297.6" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.4"/>
+                        <polygon points="387.4,397.7 373,405 380,416 394.4,408.7" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="380" y1="401.4" x2="387" y2="412.4" stroke="#2dd4bf" stroke-opacity="0.52" stroke-width="1.4"/>
+                        <!-- Subtle deck cross-rib expansion joints -->
+                        <g stroke="#475569" stroke-opacity="0.45" stroke-width="0.85">
+                            <line x1="565" y1="307.4" x2="572" y2="318.4"/>
+                            <line x1="529" y1="325.7" x2="536" y2="336.7"/>
+                            <line x1="493" y1="344" x2="500" y2="355"/>
+                            <line x1="457" y1="362.3" x2="464" y2="373.3"/>
+                            <line x1="421" y1="380.6" x2="428" y2="391.6"/>
+                        </g>
+                        <!-- Frosted front parapet glass rail & subtle curb lighting -->
+                        <polygon points="620,289 380,411 380,416 620,294" fill="url(#glassRail2)"/>
+                        <line x1="613" y1="283" x2="373" y2="405" stroke="url(#bridgeAccent2)" stroke-width="1.15"/>
+                        <line x1="620" y1="289" x2="380" y2="411" stroke="url(#bridgeAccent2)" stroke-width="0.95"/>
+                        <line x1="620" y1="294" x2="380" y2="416" stroke="#334155" stroke-opacity="0.85" stroke-width="1.1"/>
+                        <g stroke="#334155" stroke-width="1.1">
+                            <line x1="576" y1="311.4" x2="576" y2="316.4"/><line x1="528" y1="335.8" x2="528" y2="340.8"/>
+                            <line x1="480" y1="360.2" x2="480" y2="365.2"/><line x1="432" y1="384.6" x2="432" y2="389.6"/>
+                        </g>
+                        <line x1="616.5" y1="288.5" x2="376.5" y2="410.5" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="0.85" stroke-dasharray="6 10"/>
+                        <circle r="2.2" fill="#c7d2fe" fill-opacity="0.7">
+                            <animateMotion dur="4.2s" repeatCount="indefinite" path="M 616.5 288.5 L 376.5 410.5"/>
+                        </circle>
+                    </g>
+
+                    <!-- BRIDGE 3: 03 (Projects Arena) -> 04 (Connect Hub) — Obsidian Truss + Frosted Teal/Steel-Sky Glass Skybridge -->
+                    <g class="truss-bridge">
+                        <polygon points="384,494 616,527 612,548 380,515" fill="#02040a" fill-opacity="0.88"/>
+                        <path d="M 386 510 Q 500 531 612 543" fill="none" stroke="url(#conduit3)" stroke-width="1.4" stroke-linecap="round"/>
+                        <polygon points="386,492 614,525 612,540 384,507" fill="url(#blkSteel)" stroke="#1e293b" stroke-width="0.9"/>
+                        <!-- Harmonious teal-to-steel-sky Warren triangular truss side bracing -->
+                        <polyline points="388,505 412,494 436,512 460,501 484,519 508,508 532,526 556,515 580,533 604,522 612,537" fill="none" stroke="url(#bridgeAccent3)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Frosted back parapet glass rail -->
+                        <polygon points="389,476 617,509 617,514 389,481" fill="url(#glassRail3)"/>
+                        <line x1="389" y1="476" x2="617" y2="509" stroke="url(#bridgeAccent3)" stroke-width="0.9"/>
+                        <polygon points="389,481 617,514 614,525 386,492" fill="url(#blkDeck)" stroke="#334155" stroke-width="0.85"/>
+                        <!-- Subtle end abutment docking pads -->
+                        <polygon points="389,481 404,483.2 401,494.2 386,492" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="396" y1="482" x2="393" y2="493" stroke="#2dd4bf" stroke-opacity="0.52" stroke-width="1.4"/>
+                        <polygon points="602,511.8 617,514 614,525 599,522.8" fill="#131b2e" fill-opacity="0.9"/>
+                        <line x1="610" y1="513" x2="607" y2="524" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.4"/>
+                        <!-- Subtle deck cross-rib expansion joints -->
+                        <g stroke="#475569" stroke-opacity="0.45" stroke-width="0.85">
+                            <line x1="434.6" y1="487.6" x2="431.6" y2="498.6"/>
+                            <line x1="468.8" y1="492.55" x2="465.8" y2="503.55"/>
+                            <line x1="503" y1="497.5" x2="500" y2="508.5"/>
+                            <line x1="537.2" y1="502.45" x2="534.2" y2="513.45"/>
+                            <line x1="571.4" y1="507.4" x2="568.4" y2="518.4"/>
+                        </g>
+                        <!-- Frosted front parapet glass rail & subtle curb lighting -->
+                        <polygon points="386,487 614,520 614,525 386,492" fill="url(#glassRail3)"/>
+                        <line x1="389" y1="481" x2="617" y2="514" stroke="url(#bridgeAccent3)" stroke-width="1.15"/>
+                        <line x1="386" y1="487" x2="614" y2="520" stroke="url(#bridgeAccent3)" stroke-width="0.95"/>
+                        <line x1="386" y1="492" x2="614" y2="525" stroke="#334155" stroke-opacity="0.85" stroke-width="1.1"/>
+                        <g stroke="#334155" stroke-width="1.1">
+                            <line x1="416" y1="491.3" x2="416" y2="496.3"/><line x1="464" y1="498.3" x2="464" y2="503.3"/>
+                            <line x1="512" y1="505.2" x2="512" y2="510.2"/><line x1="560" y1="512.2" x2="560" y2="517.2"/>
+                            <line x1="600" y1="518" x2="600" y2="523"/>
+                        </g>
+                        <line x1="387.5" y1="486.5" x2="615.5" y2="519.5" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="0.85" stroke-dasharray="6 10"/>
+                        <circle r="2.2" fill="#99f6e4" fill-opacity="0.7">
+                            <animateMotion dur="3.8s" repeatCount="indefinite" path="M 387.5 486.5 L 615.5 519.5"/>
+                        </circle>
+                    </g>
+                </svg>
+
+                <!-- ISLAND 01: ORIGIN & MCA CAMPUS (Left-Side Callout + Crest Badge + Ambient Light) -->
+                <button type="button" class="island-node island-0" data-island="0" aria-label="Explore Island 01: MCA Campus and Credentials">
+                    <span class="island-spotlight spot-cyan" aria-hidden="true"></span>
+                    <span class="campus-light" aria-hidden="true"></span>
+                    <img src="Assets/images/island-01-mca.jpg" alt="Modern 3D MCA college building with faceless graduation outfit holding rolled Master's diploma" class="island-art">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="college-badge" viewBox="0 0 56 54" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="mcaShieldRim" x1="8" y1="4" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="mcaShieldFill" x1="28" y1="6" x2="28" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0f294a" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#09152b" stop-opacity="0.96"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Soft side laurel/wing arcs -->
+                        <path d="M12 20 C6 25, 7 35, 16 40" fill="none" stroke="#7dd3fc" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M44 20 C50 25, 49 35, 40 40" fill="none" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Pointed crest shield -->
+                        <path d="M28 5 L44 12 V25 C44 35.5 36.5 43.5 28 48 C19.5 43.5 12 35.5 12 25 V12 Z" fill="url(#mcaShieldFill)" stroke="url(#mcaShieldRim)" stroke-width="1.8"/>
+                        <path d="M28 9.5 L40 15 V24.5 C40 33 34.2 39.6 28 43.2 C21.8 39.6 16 33 16 24.5 V15 Z" fill="none" stroke="#bae6fd" stroke-opacity="0.28" stroke-width="0.9"/>
+                        <!-- Small top mortarboard cap -->
+                        <polygon points="28,13 35,16 28,19 21,16" fill="#7dd3fc"/>
+                        <text x="28" y="33" text-anchor="middle" fill="#f8fafc" font-family="Syne, sans-serif" font-weight="800" font-size="10.5" letter-spacing="0.5">MCA</text>
+                    </svg>
+                    <span class="island-caption caption-left">
+                        <span class="cap-kicker cap-cyan">01 // MCA</span>
+                        <span class="cap-title">MCA Campus</span>
+                    </span>
+                </button>
+
+                <!-- ISLAND 02: TECH STACK FORGE (Ring-Free Globe + Real Live Rotating 3D Gyro Rings + Skill Loop) -->
+                <button type="button" class="island-node island-1" data-island="1" aria-label="Explore Island 02: Tech Stack Forge with orbiting skill logos">
+                    <span class="island-spotlight spot-purple" aria-hidden="true"></span>
+                    <span class="skill-base-light" aria-hidden="true"></span>
+                    <img src="Assets/images/island-02-skills.jpg" alt="3D Tech Stack Forge orbital globe core" class="island-art">
+                    <canvas id="tech-gyro-canvas" class="tech-gyro-canvas" aria-hidden="true"></canvas>
+                    <span class="skill-orbit-stage" id="skill-orbit-stage" aria-hidden="true">
+                        <!-- HTML5 -->
+                        <span class="orbit-skill sk-html" title="HTML5">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <path d="M5 3h22l-2 22-9 3-9-3L5 3z" fill="#e34f26"/>
+                                <path d="M16 5v21l7.2-2.4L24.8 5H16z" fill="#ef652a"/>
+                                <path d="M16 12.2h-5l-.3-3.4H16V5.5H7.2l.9 10H16v-3.3zm0 8.5l-4-.9-.3-2.9H8.3l.5 5.4 7.2 2v-3.6z" fill="#ebebeb"/>
+                                <path d="M16 12.2v3.3h4l-.4 4.3-3.6.9v3.6l7.2-2 .9-10.1H16zm0-6.7v3.3h8.5l.3-3.3H16z" fill="#ffffff"/>
+                            </svg>
+                        </span>
+                        <!-- CSS3 -->
+                        <span class="orbit-skill sk-css" title="CSS3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <path d="M5 3h22l-2 22-9 3-9-3L5 3z" fill="#1572b6"/>
+                                <path d="M16 5v21l7.2-2.4L24.8 5H16z" fill="#33a9dc"/>
+                                <path d="M16 12.2h-5.1l-.3-3.3H16V5.6H7.2l.9 9.9H16v-3.3zm0 8.5l-3.9-.9-.3-2.9H8.4l.5 5.4 7.1 2v-3.6z" fill="#ebebeb"/>
+                                <path d="M16 12.2v3.3h4l-.4 4.3-3.6.9v3.6l7.2-2 .9-10.1H16zm0-6.6v3.3h8.5l.3-3.3H16z" fill="#ffffff"/>
+                            </svg>
+                        </span>
+                        <!-- JavaScript -->
+                        <span class="orbit-skill sk-js" title="JavaScript">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <rect x="3" y="3" width="26" height="26" rx="4" fill="#f7df1e"/>
+                                <text x="17" y="23" text-anchor="middle" fill="#111827" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="13">JS</text>
+                            </svg>
+                        </span>
+                        <!-- Java -->
+                        <span class="orbit-skill sk-java" title="Java">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <path d="M14 5c1.5 2.5-2.5 4.2-.8 6.8" stroke="#f97316" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M18.5 6.5c1.3 2-2.2 3.3-.6 5.6" stroke="#fb923c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <path d="M9 15h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-5z" fill="#38bdf8"/>
+                                <path d="M21 16h2a2.5 2.5 0 0 1 0 5h-2" stroke="#38bdf8" stroke-width="2" fill="none"/>
+                                <ellipse cx="15" cy="26.5" rx="8.5" ry="2" fill="#e0f2fe" fill-opacity="0.7"/>
+                            </svg>
+                        </span>
+                        <!-- Python -->
+                        <span class="orbit-skill sk-python" title="Python">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <path d="M15.8 4c-4.5 0-4.2 2-4.2 2v3h4.3v1H9.5S6 9.6 6 14.3s3 4.5 3 4.5h1.8v-2.2s-.1-3 3-3h5.1s2.9 0 2.9-2.8V6.8S22.2 4 15.8 4zm-2.3 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="#3776ab"/>
+                                <path d="M16.2 28c4.5 0 4.2-2 4.2-2v-3h-4.3v-1h6.4s3.5.4 3.5-4.3-3-4.5-3-4.5h-1.8v2.2s.1 3-3 3h-5.1s-2.9 0-2.9 2.8v4s-.4 2.8 6 2.8zm2.3-2a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" fill="#ffd43b"/>
+                            </svg>
+                        </span>
+                        <!-- PHP -->
+                        <span class="orbit-skill sk-php" title="PHP">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <ellipse cx="16" cy="16" rx="14" ry="8.5" fill="#777bb4" stroke="#c7d2fe" stroke-width="1"/>
+                                <text x="16" y="19" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="9.2">php</text>
+                            </svg>
+                        </span>
+                        <!-- MySQL -->
+                        <span class="orbit-skill sk-mysql" title="MySQL">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22">
+                                <ellipse cx="16" cy="8" rx="9" ry="3.8" fill="#38bdf8"/>
+                                <path d="M7 8v15c0 2.1 4 3.8 9 3.8s9-1.7 9-3.8V8" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+                                <path d="M7 13c0 2.1 4 3.8 9 3.8s9-1.7 9-3.8" stroke="#7dd3fc" stroke-width="1" fill="none"/>
+                                <path d="M7 18c0 2.1 4 3.8 9 3.8s9-1.7 9-3.8" stroke="#7dd3fc" stroke-width="1" fill="none"/>
+                            </svg>
+                        </span>
+                    </span>
+                    <span class="island-caption caption-right">
+                        <span class="cap-kicker cap-purple">02 // STACK</span>
+                        <span class="cap-title">Tech Stack</span>
+                    </span>
+                </button>
+
+                <!-- ISLAND 03: FEATURED PROJECTS AREA (Left-Side Callout + Focus-Mode Screen Details) -->
+                <button type="button" class="island-node island-2" data-island="2" aria-label="Explore Island 03: Featured Projects Area">
+                    <span class="island-spotlight spot-emerald" aria-hidden="true"></span>
+                    <img src="Assets/images/island-03-projects.jpg" alt="3D holographic project showcase arena with 3 separate glowing projector pads lifting 3 curved dashboard screens" class="island-art">
+                    <!-- High-Contrast Isometric 3D Developer Desk, Glowing Laptop & Chair on Front Deck -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="proj-workstation" viewBox="0 0 130 104" aria-hidden="true">
+                        <ellipse cx="65" cy="80" rx="40" ry="14" fill="#020617" fill-opacity="0.82"/>
+                        <!-- Desk legs -->
+                        <line x1="36" y1="48" x2="36" y2="72" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="94" y1="48" x2="94" y2="72" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="65" y1="62" x2="65" y2="83" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Brighter desk tabletop -->
+                        <polygon points="65,30 98,46 65,62 32,46" fill="#27364f" stroke="#7dd3fc" stroke-width="1.5"/>
+                        <polygon points="32,46 65,62 65,67 32,51" fill="#0f172a"/>
+                        <polygon points="65,62 98,46 98,51 65,67" fill="#1e293b"/>
+                        <!-- Open glowing laptop -->
+                        <polygon points="65,38 80,45 65,52 50,45" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
+                        <polygon points="53,23 77,23 79,39 51,39" fill="#0c4a6e" stroke="#bae6fd" stroke-width="1.4"/>
+                        <polygon points="55,25 75,25 76.5,37 53.5,37" fill="#38bdf8" fill-opacity="0.72"/>
+                        <!-- Clear ergonomic office chair in front-center -->
+                        <ellipse cx="65" cy="87" rx="13" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+                        <line x1="65" y1="74" x2="65" y2="87" stroke="#cbd5e1" stroke-width="2.6"/>
+                        <ellipse cx="65" cy="72" rx="13" ry="6.2" fill="#26354d" stroke="#7dd3fc" stroke-width="1.2"/>
+                        <path d="M 54 70 L 53 50 Q 65 45 77 50 L 76 70 Z" fill="#1e293b" stroke="#bae6fd" stroke-width="1.4"/>
+                        <line x1="57" y1="56" x2="73" y2="56" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="1.2"/>
+                    </svg>
+                    <span class="proj-holo-screens" aria-hidden="true">
+                        <span class="holo-card hc-left">
+                            <span class="hc-title">CFMS</span>
+                        </span>
+                        <span class="holo-card hc-center">
+                            <span class="hc-title">CHIAC ASI</span>
+                        </span>
+                        <span class="holo-card hc-right">
+                            <span class="hc-title">E-Vahan</span>
+                        </span>
+                    </span>
+                    <span class="island-caption caption-left">
+                        <span class="cap-kicker cap-emerald">03 // PROJECTS</span>
+                        <span class="cap-title">Projects Area</span>
+                    </span>
+                </button>
+
+                <!-- ISLAND 04: CONNECT HUB (Live Top Beacon Signal Loop + Orbiting Connect Apps) -->
+                <button type="button" class="island-node island-3" data-island="3" aria-label="Explore Island 04: Connect Terminal Hub">
+                    <span class="island-spotlight spot-amber" aria-hidden="true"></span>
+                    <img src="Assets/images/island-04-connect.jpg" alt="3D communication spire hub with radar dish, network globe, and mail envelope" class="island-art">
+                    <span class="spire-signal-loop" aria-hidden="true">
+                        <span class="sig-wave sig-1"></span>
+                        <span class="sig-wave sig-2"></span>
+                        <span class="sig-wave sig-3"></span>
+                    </span>
+                    <span class="skill-orbit-stage" id="connect-orbit-stage" aria-hidden="true">
+                        <!-- LinkedIn -->
+                        <span class="orbit-skill cn-linkedin" title="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="#38bdf8">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </span>
+                        <!-- GitHub -->
+                        <span class="orbit-skill cn-github" title="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="#e2e8f0">
+                                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                            </svg>
+                        </span>
+                        <!-- Naukri -->
+                        <span class="orbit-skill cn-naukri" title="Naukri">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+                                <rect x="3" y="3" width="18" height="18" rx="4" fill="#2563eb"/>
+                                <text x="12" y="16.5" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="12">N</text>
+                            </svg>
+                        </span>
+                        <!-- Email -->
+                        <span class="orbit-skill cn-mail" title="Email">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                        </span>
+                        <!-- Phone -->
+                        <span class="orbit-skill cn-phone" title="Phone">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </span>
+                    </span>
+                    <span class="island-caption caption-right">
+                        <span class="cap-kicker cap-amber">04 // CONNECT</span>
+                        <span class="cap-title">Connect Hub</span>
+                    </span>
+                </button>
+
+            </div>
+            <p class="mobile-canvas-badge">Tap Any 3D Island to Explore</p>
+        </section>
+
+        <!-- BOTTOM-LEFT INTERACTIVE ISLAND NAVIGATOR MINI-MAP -->
+        <aside class="mini-navigator" aria-label="Interactive Archipelago Mini-Map">
+            <div class="mini-nav-head">
+                <span class="mini-nav-title">ISLAND NAVIGATOR</span>
+                <button type="button" class="mini-reset-btn" data-overview aria-label="Reset view to full archipelago" title="Reset view to full archipelago">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+                    </svg>
+                    <span>Reset View</span>
+                </button>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="mini-map-svg" viewBox="0 0 260 120" fill="none" role="img" aria-label="Sequential map of the 4 developer islands">
+                <!-- Subtle architectural mini bridges (muted slate + crisp hairline rails) -->
+                <path d="M82 30 L162 37" stroke="#94c5e8" stroke-opacity="0.34" stroke-width="5"/>
+                <path d="M82 30 L162 37" stroke="#0b1526" stroke-width="2.8"/>
+                <path d="M166 45 L82 70" stroke="#94c5e8" stroke-opacity="0.34" stroke-width="5"/>
+                <path d="M166 45 L82 70" stroke="#0b1526" stroke-width="2.8"/>
+                <path d="M86 78 L162 86" stroke="#94c5e8" stroke-opacity="0.34" stroke-width="5"/>
+                <path d="M86 78 L162 86" stroke="#0b1526" stroke-width="2.8"/>
+
+                <g class="mm-node active" data-island="0" tabindex="0" role="button" aria-label="Focus Island 01: Origin and MCA">
+                    <polygon points="62,16 84,28 62,40 40,28" fill="#0d233a" stroke="#38bdf8" stroke-width="1.8"/>
+                    <circle cx="62" cy="28" r="3.5" fill="#38bdf8"/>
+                    <text x="20" y="13" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">01. MCA</text>
+                </g>
+
+                <g class="mm-node" data-island="1" tabindex="0" role="button" aria-label="Focus Island 02: Tech Stack Forge">
+                    <polygon points="182,27 204,39 182,51 160,39" fill="#1e1538" stroke="#a855f7" stroke-width="1.8"/>
+                    <circle cx="182" cy="39" r="3.5" fill="#a855f7"/>
+                    <text x="156" y="23" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">02. STACK</text>
+                </g>
+
+                <g class="mm-node" data-island="2" tabindex="0" role="button" aria-label="Focus Island 03: Projects Area">
+                    <polygon points="66,64 88,76 66,88 44,76" fill="#0b2824" stroke="#10b981" stroke-width="1.8"/>
+                    <circle cx="66" cy="76" r="3.5" fill="#10b981"/>
+                    <text x="26" y="103" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">03. PROJECTS</text>
+                </g>
+
+                <g class="mm-node" data-island="3" tabindex="0" role="button" aria-label="Focus Island 04: Connect Hub">
+                    <polygon points="182,76 204,88 182,100 160,88" fill="#2b1e0c" stroke="#f59e0b" stroke-width="1.8"/>
+                    <circle cx="182" cy="88" r="3.5" fill="#f59e0b"/>
+                    <text x="148" y="114" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">04. CONNECT</text>
+                </g>
+            </svg>
+            <span class="mini-nav-footer">Move Mouse for 3D Tilt &bull; Click Island to Focus</span>
+        </aside>
+
+        <!-- CSS 3D GLASSMORPHIC DOSSIER PANEL -->
+        <aside class="dossier-panel" id="dossier-panel" aria-label="Developer Resume Dossier">
+
+            <!-- PANEL 01: ORIGIN, MCA & INTERNSHIPS -->
+            <section class="dossier-card active" data-panel="0" aria-labelledby="panel-0-title">
+                <div class="card-header-block">
+                    <div class="card-header-row">
+                        <span class="panel-kicker">// CARD_01 &bull; ORIGIN &amp; CREDENTIALS</span>
+                        <span class="panel-badge badge-cyan">MCA '26</span>
+                    </div>
+                    <h1 id="panel-0-title" class="panel-heading">SOUMYA PATIL</h1>
+                    <p class="panel-subrole">SOFTWARE DEVELOPER &bull; JAVA &amp; WEB DEVELOPMENT &bull; MCA (VTU)</p>
+                </div>
+
+                <div class="card-section">
+                    <h2 class="mini-title">Executive Summary &amp; Education</h2>
+                    <p class="panel-bio">
+                        MCA graduate skilled in <strong>Java, Python, SQL, and web development</strong>. Seeking an entry-level <strong>Software Developer</strong> or <strong>Full Stack Developer</strong> role.
+                    </p>
+
+                    <div class="table-scroll">
+                        <table class="dossier-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Role / Degree</th>
+                                    <th scope="col">Institution / Org</th>
+                                    <th scope="col">Timeline / Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Intern</strong></td>
+                                    <td>TAP Academy (Full-Stack)</td>
+                                    <td><span class="status-pill pill-emerald">Current</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Software Developer Intern</strong></td>
+                                    <td>CHIAC ASI (Online)</td>
+                                    <td>Feb 2026 &ndash; Jun 2026</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Front-End Intern</strong></td>
+                                    <td>Techplement</td>
+                                    <td>Completed</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MCA</strong></td>
+                                    <td>VTU, Belagavi</td>
+                                    <td><strong>81.96%</strong> (2024&ndash;2026)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BCA</strong></td>
+                                    <td>KLE Society's College, RCU, Belagavi</td>
+                                    <td><strong>82.67%</strong> (2021&ndash;2024)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h2 class="mini-title">Verified Academic Record</h2>
+                    <div class="meter-list">
+                        <div class="meter-item">
+                            <div class="meter-label">
+                                <span>MCA &mdash; VTU, Belagavi (2024&ndash;2026)</span>
+                                <span class="meter-val">81.96%</span>
+                            </div>
+                            <div class="meter-track"><div class="meter-fill fill-cyan" style="width: 81.96%;"></div></div>
+                        </div>
+                        <div class="meter-item">
+                            <div class="meter-label">
+                                <span>BCA &mdash; KLE Society's College, RCU, Belagavi (2021&ndash;2024)</span>
+                                <span class="meter-val">82.67%</span>
+                            </div>
+                            <div class="meter-track"><div class="meter-fill fill-purple" style="width: 82.67%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer-actions">
+                    <a href="Assets/docs/SOUMYA_PATIL_Resume.pdf" download="SOUMYA_PATIL_Resume.pdf" class="btn-gradient-primary full-width">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>DOWNLOAD RESUME PDF</span>
+                    </a>
+                    <div class="panel-cta-grid">
+                        <button type="button" class="btn-outline-glass" data-jump="1">Explore Tech Stack &rarr;</button>
+                        <a href="https://www.linkedin.com/in/soumya-patil-92b820238" target="_blank" rel="noopener noreferrer" class="btn-outline-glass">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 02: VERIFIED TECH STACK -->
+            <section class="dossier-card" data-panel="1" aria-labelledby="panel-1-title">
+                <div class="card-header-block">
+                    <div class="card-header-row">
+                        <span class="panel-kicker">// CARD_02 &bull; TECH STACK FORGE</span>
+                        <span class="panel-badge badge-purple">VERIFIED</span>
+                    </div>
+                    <h2 id="panel-1-title" class="panel-heading">SKILLS &amp; FOCUS AREAS</h2>
+                    <p class="panel-subrole">CORE LANGUAGES &bull; WEB TECHNOLOGIES &bull; DATABASES</p>
+                </div>
+
+                <p class="panel-bio">Programming languages, frontend craft, and database tooling applied across academic and internship builds.</p>
+
+                <div class="card-section">
+                    <h3 class="mini-title">Programming &amp; Web Technologies</h3>
+                    <ul class="tag-cloud">
+                        <li class="tag-featured-java">Core Java</li>
+                        <li>Python</li>
+                        <li>HTML5</li>
+                        <li>CSS3 (Flexbox &amp; Box Model)</li>
+                        <li>JavaScript</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+
+                <div class="card-section">
+                    <h3 class="mini-title">Currently Exploring @ TAP Academy</h3>
+                    <ul class="tag-cloud tag-cloud-purple">
+                        <li>TypeScript</li>
+                        <li>React</li>
+                        <li>Full-Stack Fundamentals</li>
+                    </ul>
+                </div>
+
+                <div class="card-section">
+                    <h3 class="mini-title">Databases &amp; Developer Tooling</h3>
+                    <ul class="tag-cloud tag-cloud-emerald">
+                        <li class="tag-featured-sql">SQL &amp; DBMS</li>
+                        <li class="tag-featured-sql">MySQL</li>
+                        <li>Backend Development</li>
+                        <li>CRUD Operations</li>
+                        <li>Role-Based Login</li>
+                        <li>OOP</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>VS Code</li>
+                        <li>Eclipse</li>
+                        <li>Antigravity</li>
+                    </ul>
+                </div>
+
+                <div class="panel-cta-grid">
+                    <button type="button" class="btn-outline-glass" data-jump="0">&larr; Origin &amp; MCA</button>
+                    <button type="button" class="btn-gradient-primary" data-jump="2">See Built Projects &rarr;</button>
+                </div>
+            </section>
+
+            <!-- PANEL 03: VERIFIED ENGINEERING PROJECTS -->
+            <section class="dossier-card" data-panel="2" aria-labelledby="panel-2-title">
+                <div class="card-header-block">
+                    <div class="card-header-row">
+                        <span class="panel-kicker">// CARD_03 &bull; PROJECTS AREA</span>
+                        <span class="panel-badge badge-emerald">3 BUILDS</span>
+                    </div>
+                    <h2 id="panel-2-title" class="panel-heading">PROJECTS</h2>
+                    <p class="panel-subrole">MCA, BCA &amp; INTERNSHIP BUILDS</p>
+                </div>
+
+                <div class="project-stack">
+                    <article class="proj-item proj-cyan">
+                        <div class="proj-top">
+                            <h3>01. Enterprise Dashboard &ndash; CFMS</h3>
+                            <span class="proj-date">MCA &bull; Nov 2025 &ndash; Jan 2026</span>
+                        </div>
+                        <ul class="proj-points">
+                            <li>Web-based dashboard managing company &amp; financial records</li>
+                            <li>Role-based authentication &amp; full CRUD workflows</li>
+                            <li>MySQL income and expense reporting views</li>
+                        </ul>
+                        <span class="proj-tech">HTML5 &bull; CSS3 &bull; JavaScript &bull; PHP &bull; MySQL</span>
+                    </article>
+
+                    <article class="proj-item proj-purple">
+                        <div class="proj-top">
+                            <h3>02. CHIAC ASI Internship Suite</h3>
+                            <span class="proj-date">Online &bull; Feb 2026 &ndash; Jun 2026</span>
+                        </div>
+                        <ul class="proj-points">
+                            <li><strong>Online Quiz Assessment Platform</strong></li>
+                            <li><strong>NLP Ticket Classifier</strong> for automated routing</li>
+                            <li><strong>Agent Umbrella</strong> &mdash; Payroll Management System</li>
+                        </ul>
+                        <span class="proj-tech">Python &bull; NLP &bull; HTML5 &bull; CSS3 &bull; SQL</span>
+                    </article>
+
+                    <article class="proj-item proj-emerald">
+                        <div class="proj-top">
+                            <h3>03. E-Vahan &ndash; Vehicle Booking System</h3>
+                            <span class="proj-date">BCA &bull; Mar 2024 &ndash; Jul 2024</span>
+                        </div>
+                        <ul class="proj-points">
+                            <li>User registration &amp; vehicle booking workflows</li>
+                            <li>Relational MySQL database storage &amp; retrieval</li>
+                        </ul>
+                        <span class="proj-tech">HTML5 &bull; CSS3 &bull; JavaScript &bull; MySQL</span>
+                    </article>
+                </div>
+
+                <div class="panel-cta-grid">
+                    <button type="button" class="btn-outline-glass" data-jump="1">&larr; Tech Stack</button>
+                    <button type="button" class="btn-gradient-primary" data-jump="3">Connect &rarr;</button>
+                </div>
+            </section>
+
+            <!-- PANEL 04: SIMPLE DIRECT CONNECT -->
+            <section class="dossier-card" data-panel="3" aria-labelledby="panel-3-title">
+                <div class="card-header-block">
+                    <div class="card-header-row">
+                        <span class="panel-kicker">// CARD_04 &bull; DIRECT CONNECT</span>
+                        <span class="panel-badge badge-amber">OPEN</span>
+                    </div>
+                    <h2 id="panel-3-title" class="panel-heading">GET IN TOUCH</h2>
+                    <p class="panel-subrole">BENGALURU, KARNATAKA, INDIA</p>
+                </div>
+
+                <address class="contact-meta">
+                    <p><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=patilsoumya055@gmail.com" target="_blank" rel="noopener noreferrer">patilsoumya055@gmail.com</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:+918073814915">+91 8073814915</a></p>
+                    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/soumya-patil-92b820238" target="_blank" rel="noopener noreferrer">linkedin.com/in/soumya-patil-92b820238</a></p>
+                </address>
+
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="hud-form">
+                    <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="form-group">
+                        <label for="recruiter-name">Your Name</label>
+                        <input type="text" id="recruiter-name" name="name" placeholder="Name or organization" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recruiter-email">Email Address</label>
+                        <input type="email" id="recruiter-email" name="email" placeholder="name@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recruiter-msg">Message</label>
+                        <textarea id="recruiter-msg" name="message" rows="3" placeholder="Opportunity details..." required></textarea>
+                    </div>
+                    <button type="submit" id="contact-submit-btn" class="btn-gradient-primary full-width">Send Message &rarr;</button>
+                    <div id="mailbox-status" class="mailbox-status" role="status" aria-live="polite" hidden></div>
+                </form>
+
+                <div class="panel-cta-grid">
+                    <button type="button" class="btn-outline-glass" data-jump="2">&larr; Built Projects</button>
+                    <a href="Assets/docs/SOUMYA_PATIL_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline-glass" title="Open Resume PDF in a new tab">Resume PDF</a>
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- MINIMAL BOTTOM HINT -->
+        <p class="orbit-hint-pill" aria-hidden="true">Move Mouse for 3D Tilt &bull; Click Any Island to Explore</p>
+
+    </main>
+
+    <!-- DOWNLOAD TOAST NOTIFICATION -->
+    <div id="download-toast" class="download-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- INTERACTIVE 3D STAGE & AMBIENT COSMOS LOOP -->
+    <script src="Assets/docs/resume-data.js"></script>
+    <script src="js/3d.js"></script>
+</body>
+</html>
